@@ -1,0 +1,160 @@
+{
+  "_nota": "Base de conocimiento del chatbot. El chatbot SOLO responde preguntas generales con estas entradas (no inventa). Cada entrada debe tener fuente. Los estudiantes deben verificar y ampliar con SENAMHI, FAO e INIA.",
+  "entradas": [
+    {
+      "id": "que_es_helada",
+      "titulo": "¿Qué es una helada?",
+      "palabras_clave": [
+        "que es una helada",
+        "que son las heladas",
+        "que es helada",
+        "definicion de helada",
+        "helada meteorologica",
+        "helada agronomica",
+        "que significa helada"
+      ],
+      "texto": "Una helada meteorológica ocurre cuando la temperatura del aire baja a 0 °C o menos. Es la definición que usa este asistente. Ojo: muchos cultivos pueden dañarse incluso con temperaturas entre 0 °C y 6 °C (helada agronómica), según el cultivo y su etapa.",
+      "fuente": "SENAMHI-FAO (2010), Atlas de Heladas del Perú; PreventionWeb, documento 11569 (Atlas de heladas)"
+    },
+    {
+      "id": "tipos_y_causas",
+      "titulo": "Tipos de helada y por qué ocurren",
+      "palabras_clave": [
+        "tipos de helada",
+        "tipos de heladas",
+        "radiacion",
+        "adveccion",
+        "por que ocurren",
+        "por que se producen",
+        "como se producen",
+        "causas de la helada",
+        "por que hiela",
+        "por que hay heladas"
+      ],
+      "texto": "Hay dos tipos principales. La helada por radiación se da en noches de cielo despejado, aire seco y viento en calma: el suelo pierde calor hacia el cielo y se enfría mucho. La helada por advección ocurre cuando llega una masa de aire muy frío de origen polar. En la sierra peruana pueden darse solas o combinadas.",
+      "fuente": "SENAMHI-FAO (2010), Atlas de Heladas del Perú; SENAMHI vía SINIA-MINAM",
+      "resumen": "Las heladas por radiación se dan en noches de cielo despejado, aire seco y viento en calma, cuando el suelo pierde calor."
+    },
+    {
+      "id": "epoca",
+      "titulo": "¿Cuándo ocurren las heladas?",
+      "palabras_clave": [
+        "cuando ocurren",
+        "cuando hay heladas",
+        "epoca de heladas",
+        "en que mes",
+        "que meses",
+        "temporada de heladas",
+        "cuando se dan las heladas",
+        "cuando hiela"
+      ],
+      "texto": "En la sierra central del Perú las heladas se presentan sobre todo entre mayo y agosto, con más días de helada en junio. Es la época seca, con noches despejadas. A veces pueden darse fuera de esa época.",
+      "fuente": "SENAMHI-FAO (2010), Atlas de Heladas del Perú; PreventionWeb, documento 11569"
+    },
+    {
+      "id": "severidad",
+      "titulo": "¿Qué tan fuerte es una helada?",
+      "palabras_clave": [
+        "severidad",
+        "intensidad",
+        "que tan fuerte",
+        "helada fuerte",
+        "helada leve",
+        "helada suave",
+        "clasificacion de heladas",
+        "niveles de helada"
+      ],
+      "texto": "Según la temperatura mínima que alcanza el aire, la intensidad se clasifica así: alta, de -6 °C a -3 °C; moderada, de -3 °C a 0 °C; baja (helada agronómica), de 0 °C a 3 °C; muy baja (helada agronómica), de 3 °C a 6 °C.",
+      "fuente": "SENAMHI (2005), Atlas de heladas del Perú, tabla de intensidad, citada en PreventionWeb, documento 11569"
+    },
+    {
+      "id": "prevencion_siembra",
+      "titulo": "Cómo prevenir daños con la planificación de la siembra",
+      "palabras_clave": [
+        "prevenir",
+        "prevencion",
+        "fecha de siembra",
+        "adelantar la siembra",
+        "retrasar la siembra",
+        "cultivos resistentes",
+        "cultivos tolerantes",
+        "como evitar",
+        "planificar la siembra",
+        "cuando sembrar"
+      ],
+      "texto": "Recomendaciones para los Andes: adelantar o retrasar la siembra según haga falta, evitar que las etapas más jóvenes o de reproducción del cultivo coincidan con la época de bajas temperaturas, y sembrar cultivos tolerantes o resistentes al frío como papa, quinua, cañihua o habas.",
+      "fuente": "CONDESAN, Las bajas temperaturas en la agrometeorología"
+    },
+    {
+      "id": "medidas_noche",
+      "titulo": "Qué hacer en una noche de helada",
+      "palabras_clave": [
+        "que hago",
+        "que puedo hacer",
+        "que debo hacer",
+        "medidas",
+        "proteger",
+        "protejo",
+        "proteccion",
+        "cubrir",
+        "regar",
+        "riego",
+        "acciones",
+        "recomendaciones",
+        "como cuido mis cultivos",
+        "como protejo"
+      ],
+      "texto": "Medidas que suele mencionar la literatura técnica para una noche de helada: regar el terreno en la tarde (el suelo húmedo guarda más calor), cubrir plantas pequeñas con paja, mantas o plástico antes del anochecer, y avisar a tus vecinos. Ayudan, pero no garantizan nada. Consulta a un técnico agrario para tu caso.",
+      "fuente": "FAO (2005), Frost protection: fundamentals, practice and economics (Snyder y de Melo-Abreu)"
+    },
+    {
+      "id": "avisos_oficiales",
+      "titulo": "Avisos oficiales",
+      "palabras_clave": [
+        "senamhi",
+        "aviso oficial",
+        "alerta oficial",
+        "pronostico oficial",
+        "avisos oficiales",
+        "donde veo el pronostico",
+        "fuente oficial"
+      ],
+      "texto": "Los avisos oficiales de heladas y friaje los emite el SENAMHI (www.senamhi.gob.pe). Este asistente es un prototipo académico: sirve de apoyo, pero no reemplaza esos avisos.",
+      "fuente": "SENAMHI"
+    },
+    {
+      "id": "limitaciones",
+      "titulo": "Límites de este asistente",
+      "palabras_clave": [
+        "limitaciones",
+        "limites",
+        "no sabes",
+        "te equivocas",
+        "puedes fallar",
+        "es seguro",
+        "es exacto",
+        "garantia",
+        "puedo confiar",
+        "debo confiar"
+      ],
+      "texto": "Este asistente es un prototipo. Estima la probabilidad de helada con un modelo de red neuronal y puede equivocarse: puede avisar de una helada que no llega o no avisar de una que sí llega. No conoce el microclima de tu chacra. Úsalo como apoyo y no como única fuente.",
+      "fuente": "Ficha del modelo (modelos/ficha_modelo.json)"
+    },
+    {
+      "id": "privacidad",
+      "titulo": "Privacidad de tus datos",
+      "palabras_clave": [
+        "privacidad",
+        "datos personales",
+        "mis datos",
+        "guardas mis datos",
+        "guardas mi informacion",
+        "ley 29733",
+        "es seguro lo que escribo",
+        "quien ve lo que escribo"
+      ],
+      "texto": "No te pido nombre, DNI ni teléfono; solo datos de tu chacra y del clima. La conversación se procesa en esta computadora con un modelo de lenguaje local y no se guarda en archivos. Esto sigue el principio de pedir solo los datos necesarios de la Ley N.° 29733 de Protección de Datos Personales.",
+      "fuente": "Ley N.° 29733, Protección de Datos Personales (Perú)"
+    }
+  ]
+}

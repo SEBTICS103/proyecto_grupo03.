@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/claude/proyecto_grupo03
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.13.0, anyio-4.16.0
+collected 167 items
+
+tests/test_api.py ...........                                            [  6%]
+tests/test_casos_chatbot.py ...................................          [ 27%]
+tests/test_chatbot.py ......................                             [ 40%]
+tests/test_datos.py .................                                    [ 50%]
+tests/test_descargar_datos.py ..                                         [ 52%]
+tests/test_interfaz.py ..                                                [ 53%]
+tests/test_metricas.py ....                                              [ 55%]
+tests/test_modelo.py ................                                    [ 65%]
+tests/test_nlu.py .....................................                  [ 87%]
+tests/test_ollama.py .........                                           [ 92%]
+tests/test_prueba_del_cable.py .....                                     [ 95%]
+tests/test_usabilidad.py .......                                         [100%]
+
+============================= 167 passed in 12.21s =============================

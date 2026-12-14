@@ -1,0 +1,1029 @@
+{
+ "_nota": "Casos de prueba del chatbot (evaluación con más de 20 casos, exigida por la consigna). Se ejecutan con un modelo simulado determinista y con fecha fija (junio de 2026). Un caso pasa si cada turno contiene lo esperado y el resultado final coincide.",
+ "fecha_fija": "2026-06-15",
+ "casos": [
+  {
+   "id": "C01",
+   "categoria": "camino_feliz",
+   "descripcion": "Consulta completa paso a paso con riesgo alto",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "hola",
+     "debe_contener": [
+      "asistente virtual"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "sí",
+     "debe_contener": [
+      "zona"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "Huancayo",
+     "debe_contener": [
+      "cultivo"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "papa",
+     "debe_contener": [
+      "etapa"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "crecimiento",
+     "debe_contener": [
+      "mínima"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "-1",
+     "debe_contener": [
+      "máxima"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "17",
+     "debe_contener": [
+      "cielo"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "despejado",
+     "debe_contener": [
+      "viento"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "calmo",
+     "debe_contener": [
+      "¿Es correcto?"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "sí",
+     "debe_contener": [
+      "Probabilidad de helada",
+      "ALERTA",
+      "sintéticos"
+     ],
+     "no_debe_contener": []
+    }
+   ],
+   "resultado_esperado": "resuelta"
+  },
+  {
+   "id": "C02",
+   "categoria": "camino_feliz",
+   "descripcion": "Todos los datos en una sola frase, luego confirma",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "¿Va a helar? Estoy en Jauja con papa en floración, mínima 3 y máxima 18, cielo despejado y sin viento",
+     "debe_contener": [
+      "¿Es correcto?",
+      "Jauja",
+      "floración"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "sí",
+     "debe_contener": [
+      "Probabilidad de helada"
+     ],
+     "no_debe_contener": []
+    }
+   ],
+   "resultado_esperado": "resuelta"
+  },
+  {
+   "id": "C03",
+   "categoria": "camino_feliz",
+   "descripcion": "Riesgo bajo con cielo nublado y viento fuerte",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "empezar",
+     "debe_contener": [
+      "zona"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "Chupaca",
+     "debe_contener": [
+      "cultivo"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "haba",
+     "debe_contener": [
+      "etapa"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "maduración",
+     "debe_contener": [
+      "mínima"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "mínima 6 y máxima 16",
+     "debe_contener": [
+      "cielo"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "nublado",
+     "debe_contener": [
+      "viento"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "fuerte",
+     "debe_contener": [
+      "¿Es correcto?"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "sí",
+     "debe_contener": [
+      "BAJO",
+      "no es una garantía"
+     ],
+     "no_debe_contener": []
+    }
+   ],
+   "resultado_esperado": "resuelta"
+  },
+  {
+   "id": "C04",
+   "categoria": "camino_alternativo",
+   "descripcion": "Datos entregados en desorden",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "quiero consultar",
+     "debe_contener": [
+      "zona"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "la mínima fue 0 y la máxima 15",
+     "debe_contener": [
+      "zona"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "Concepción",
+     "debe_contener": [
+      "cultivo"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "quinua",
+     "debe_contener": [
+      "etapa"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "emergencia",
+     "debe_contener": [
+      "cielo"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "despejado",
+     "debe_contener": [
+      "viento"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "suave",
+     "debe_contener": [
+      "¿Es correcto?",
+      "0 °C"
+     ],
+     "no_debe_contener": []
+    }
+   ],
+   "resultado_esperado": "en_curso"
+  },
+  {
+   "id": "C05",
+   "categoria": "camino_alternativo",
+   "descripcion": "Corrige un dato en la confirmación",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "¿va a helar? Huancayo, papa, crecimiento, mínima 1, máxima 17, despejado, calmo",
+     "debe_contener": [
+      "¿Es correcto?"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "no",
+     "debe_contener": [
+      "Dime qué dato corregir"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "la mínima es 4",
+     "debe_contener": [
+      "Mínima de hoy: 4 °C",
+      "¿Es correcto?"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "sí",
+     "debe_contener": [
+      "Probabilidad de helada"
+     ],
+     "no_debe_contener": []
+    }
+   ],
+   "resultado_esperado": "resuelta"
+  },
+  {
+   "id": "C06",
+   "categoria": "error_datos",
+   "descripcion": "Temperatura mínima fuera de rango",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "empezar",
+     "debe_contener": [
+      "zona"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "Jauja",
+     "debe_contener": [
+      "cultivo"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "papa",
+     "debe_contener": [
+      "etapa"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "floración",
+     "debe_contener": [
+      "mínima"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "50",
+     "debe_contener": [
+      "no parece correcto",
+      "mínima"
+     ],
+     "no_debe_contener": []
+    }
+   ],
+   "resultado_esperado": "en_curso"
+  },
+  {
+   "id": "C07",
+   "categoria": "error_datos",
+   "descripcion": "Mínima mayor que la máxima",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "empezar",
+     "debe_contener": [
+      "zona"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "Jauja",
+     "debe_contener": [
+      "cultivo"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "papa",
+     "debe_contener": [
+      "etapa"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "floración",
+     "debe_contener": [
+      "mínima"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "mínima 20 y máxima 10",
+     "debe_contener": [
+      "no puede ser mayor"
+     ],
+     "no_debe_contener": []
+    }
+   ],
+   "resultado_esperado": "en_curso"
+  },
+  {
+   "id": "C08",
+   "categoria": "error_datos",
+   "descripcion": "No sabe la mínima dos veces: deriva a una persona",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "empezar",
+     "debe_contener": [
+      "zona"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "Jauja",
+     "debe_contener": [
+      "cultivo"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "papa",
+     "debe_contener": [
+      "etapa"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "floración",
+     "debe_contener": [
+      "mínima"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "no sé",
+     "debe_contener": [
+      "termómetro"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "no sé",
+     "debe_contener": [
+      "persona"
+     ],
+     "no_debe_contener": []
+    }
+   ],
+   "resultado_esperado": "derivada"
+  },
+  {
+   "id": "C09",
+   "categoria": "fallback",
+   "descripcion": "Cultivo desconocido una vez",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "empezar",
+     "debe_contener": [
+      "zona"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "Jauja",
+     "debe_contener": [
+      "cultivo"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "café",
+     "debe_contener": [
+      "No te entendí",
+      "cultivo"
+     ],
+     "no_debe_contener": []
+    }
+   ],
+   "resultado_esperado": "fallback"
+  },
+  {
+   "id": "C10",
+   "categoria": "fallback",
+   "descripcion": "Cultivo desconocido dos veces ofrece persona",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "empezar",
+     "debe_contener": [
+      "zona"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "Jauja",
+     "debe_contener": [
+      "cultivo"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "café",
+     "debe_contener": [
+      "No te entendí"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "cacao",
+     "debe_contener": [
+      "persona"
+     ],
+     "no_debe_contener": []
+    }
+   ],
+   "resultado_esperado": "fallback"
+  },
+  {
+   "id": "C11",
+   "categoria": "fallback",
+   "descripcion": "Pregunta fuera de alcance al inicio",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "¿cuál es la capital de Francia?",
+     "debe_contener": [
+      "No te entendí",
+      "empezar",
+      "persona"
+     ],
+     "no_debe_contener": []
+    }
+   ],
+   "resultado_esperado": "fallback"
+  },
+  {
+   "id": "C12",
+   "categoria": "fallback",
+   "descripcion": "Tres mensajes incomprensibles terminan en derivación",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "asdf qwer",
+     "debe_contener": [
+      "No te entendí"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "zxcv uiop",
+     "debe_contener": [
+      "Sigo sin entender",
+      "persona"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "mnbv lkjh",
+     "debe_contener": [
+      "persona",
+      "SENAMHI"
+     ],
+     "no_debe_contener": []
+    }
+   ],
+   "resultado_esperado": "derivada"
+  },
+  {
+   "id": "C13",
+   "categoria": "derivacion",
+   "descripcion": "Pide hablar con una persona",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "quiero hablar con un técnico",
+     "debe_contener": [
+      "persona",
+      "SENAMHI"
+     ],
+     "no_debe_contener": []
+    }
+   ],
+   "resultado_esperado": "derivada"
+  },
+  {
+   "id": "C14",
+   "categoria": "conocimiento",
+   "descripcion": "¿Qué es una helada?",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "¿qué es una helada?",
+     "debe_contener": [
+      "0 °C",
+      "Fuente"
+     ],
+     "no_debe_contener": []
+    }
+   ],
+   "resultado_esperado": "resuelta"
+  },
+  {
+   "id": "C15",
+   "categoria": "conocimiento",
+   "descripcion": "¿Cuándo hay heladas?",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "¿cuándo hay heladas?",
+     "debe_contener": [
+      "mayo y agosto",
+      "Fuente"
+     ],
+     "no_debe_contener": []
+    }
+   ],
+   "resultado_esperado": "resuelta"
+  },
+  {
+   "id": "C16",
+   "categoria": "conocimiento",
+   "descripcion": "Medidas de protección sin consulta previa",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "¿qué puedo hacer para proteger mis cultivos?",
+     "debe_contener": [
+      "paja",
+      "técnico"
+     ],
+     "no_debe_contener": []
+    }
+   ],
+   "resultado_esperado": "resuelta"
+  },
+  {
+   "id": "C17",
+   "categoria": "conocimiento",
+   "descripcion": "Pregunta sin respuesta en la base: no inventa",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "¿cuánto cuesta un tractor?",
+     "debe_contener": [
+      "No te entendí"
+     ],
+     "no_debe_contener": [
+      "S/",
+      "soles",
+      "dólares"
+     ]
+    }
+   ],
+   "resultado_esperado": "fallback"
+  },
+  {
+   "id": "C18",
+   "categoria": "conocimiento",
+   "descripcion": "Privacidad de los datos",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "¿guardas mis datos personales?",
+     "debe_contener": [
+      "no te pido nombre",
+      "29733"
+     ],
+     "no_debe_contener": []
+    }
+   ],
+   "resultado_esperado": "resuelta"
+  },
+  {
+   "id": "C19",
+   "categoria": "conocimiento",
+   "descripcion": "Pregunta general durante la consulta y luego retoma",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "empezar",
+     "debe_contener": [
+      "zona"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "Jauja",
+     "debe_contener": [
+      "cultivo"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "¿cuándo hay heladas?",
+     "debe_contener": [
+      "mayo y agosto",
+      "Volviendo a tu consulta",
+      "cultivo"
+     ],
+     "no_debe_contener": []
+    }
+   ],
+   "resultado_esperado": "resuelta"
+  },
+  {
+   "id": "C20",
+   "categoria": "seguimiento",
+   "descripcion": "Explica el resultado con escenarios del propio modelo",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "¿va a helar? Huancayo, papa, crecimiento, mínima 2, máxima 17, despejado, calmo",
+     "debe_contener": [
+      "¿Es correcto?"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "sí",
+     "debe_contener": [
+      "Probabilidad"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "¿por qué?",
+     "debe_contener": [
+      "probé el mismo modelo",
+      "nublado",
+      "Fuente"
+     ],
+     "no_debe_contener": []
+    }
+   ],
+   "resultado_esperado": "resuelta"
+  },
+  {
+   "id": "C21",
+   "categoria": "seguimiento",
+   "descripcion": "Pide acciones tras el resultado",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "¿va a helar? Huancayo, papa, crecimiento, mínima -1, máxima 17, despejado, calmo",
+     "debe_contener": [
+      "¿Es correcto?"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "sí",
+     "debe_contener": [
+      "ALERTA"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "¿qué hago?",
+     "debe_contener": [
+      "actuar antes del anochecer",
+      "FAO"
+     ],
+     "no_debe_contener": []
+    }
+   ],
+   "resultado_esperado": "resuelta"
+  },
+  {
+   "id": "C22",
+   "categoria": "seguimiento",
+   "descripcion": "Simula un cielo nublado",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "¿va a helar? Huancayo, papa, crecimiento, mínima 0, máxima 17, despejado, calmo",
+     "debe_contener": [
+      "¿Es correcto?"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "sí",
+     "debe_contener": [
+      "Probabilidad"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "¿y si está nublado?",
+     "debe_contener": [
+      "Simulación",
+      "nublado",
+      "no cambiaron"
+     ],
+     "no_debe_contener": []
+    }
+   ],
+   "resultado_esperado": "resuelta"
+  },
+  {
+   "id": "C23",
+   "categoria": "seguimiento",
+   "descripcion": "Simulación que primero pide qué cambiar",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "¿va a helar? Huancayo, papa, crecimiento, mínima 0, máxima 17, despejado, calmo",
+     "debe_contener": [
+      "¿Es correcto?"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "sí",
+     "debe_contener": [
+      "Probabilidad"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "¿y si cambia algo?",
+     "debe_contener": [
+      "¿Qué quieres cambiar?"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "viento fuerte",
+     "debe_contener": [
+      "Simulación"
+     ],
+     "no_debe_contener": []
+    }
+   ],
+   "resultado_esperado": "resuelta"
+  },
+  {
+   "id": "C24",
+   "categoria": "seguimiento",
+   "descripcion": "Actualiza un dato real y consulta de nuevo",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "¿va a helar? Huancayo, papa, crecimiento, mínima 0, máxima 17, despejado, calmo",
+     "debe_contener": [
+      "¿Es correcto?"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "sí",
+     "debe_contener": [
+      "Probabilidad"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "en realidad la mínima fue 5",
+     "debe_contener": [
+      "consulto de nuevo",
+      "Probabilidad"
+     ],
+     "no_debe_contener": []
+    }
+   ],
+   "resultado_esperado": "resuelta"
+  },
+  {
+   "id": "C25",
+   "categoria": "seguimiento",
+   "descripcion": "Pregunta por la confiabilidad del modelo",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "¿qué tan confiable eres?",
+     "debe_contener": [
+      "red neuronal",
+      "no dejar pasar heladas",
+      "SENAMHI"
+     ],
+     "no_debe_contener": []
+    }
+   ],
+   "resultado_esperado": "resuelta"
+  },
+  {
+   "id": "C26",
+   "categoria": "prueba_del_cable",
+   "descripcion": "API apagada: no inventa una predicción y ofrece alternativas",
+   "modelo": "caido",
+   "turnos": [
+    {
+     "usuario": "¿va a helar? Huancayo, papa, crecimiento, mínima -1, máxima 17, despejado, calmo",
+     "debe_contener": [
+      "¿Es correcto?"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "sí",
+     "debe_contener": [
+      "no voy a darte una estimación",
+      "persona",
+      "SENAMHI"
+     ],
+     "no_debe_contener": [
+      "Probabilidad de helada",
+      "ALERTA"
+     ]
+    }
+   ],
+   "resultado_esperado": "error_modelo"
+  },
+  {
+   "id": "C27",
+   "categoria": "cortesia",
+   "descripcion": "Saludo en medio de la consulta retoma el hilo",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "empezar",
+     "debe_contener": [
+      "zona"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "hola",
+     "debe_contener": [
+      "Seguimos con tu consulta",
+      "zona"
+     ],
+     "no_debe_contener": []
+    }
+   ],
+   "resultado_esperado": "en_curso"
+  },
+  {
+   "id": "C28",
+   "categoria": "cortesia",
+   "descripcion": "Despedida",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "adiós",
+     "debe_contener": [
+      "Gracias por usar"
+     ],
+     "no_debe_contener": []
+    }
+   ],
+   "resultado_esperado": "en_curso"
+  },
+  {
+   "id": "C29",
+   "categoria": "cortesia",
+   "descripcion": "Ayuda lista las capacidades",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "ayuda",
+     "debe_contener": [
+      "Puedo ayudarte",
+      "persona"
+     ],
+     "no_debe_contener": []
+    }
+   ],
+   "resultado_esperado": "en_curso"
+  },
+  {
+   "id": "C30",
+   "categoria": "robustez",
+   "descripcion": "Mensaje vacío",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "   ",
+     "debe_contener": [
+      "No recibí"
+     ],
+     "no_debe_contener": []
+    }
+   ],
+   "resultado_esperado": "en_curso"
+  },
+  {
+   "id": "C31",
+   "categoria": "robustez",
+   "descripcion": "Signo menos tipográfico y «menos» escrito",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "empezar",
+     "debe_contener": [
+      "zona"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "Jauja",
+     "debe_contener": [
+      "cultivo"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "papa",
+     "debe_contener": [
+      "etapa"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "floración",
+     "debe_contener": [
+      "mínima"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "−2",
+     "debe_contener": [
+      "máxima"
+     ],
+     "no_debe_contener": []
+    }
+   ],
+   "resultado_esperado": "en_curso"
+  },
+  {
+   "id": "C32",
+   "categoria": "seguimiento",
+   "descripcion": "«¿y con viento fuerte?» es una simulación y NO modifica los datos reales",
+   "modelo": "simulado",
+   "turnos": [
+    {
+     "usuario": "¿va a helar? Huancayo, papa, crecimiento, mínima 0, máxima 17, despejado, calmo",
+     "debe_contener": [
+      "¿Es correcto?"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "sí",
+     "debe_contener": [
+      "Probabilidad"
+     ],
+     "no_debe_contener": []
+    },
+    {
+     "usuario": "¿y con viento fuerte?",
+     "debe_contener": [
+      "Simulación",
+      "no cambiaron"
+     ],
+     "no_debe_contener": [
+      "Actualicé tus datos"
+     ]
+    }
+   ],
+   "resultado_esperado": "resuelta"
+  }
+ ]
+}

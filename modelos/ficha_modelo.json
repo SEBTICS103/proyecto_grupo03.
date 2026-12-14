@@ -1,0 +1,120 @@
+{
+  "nombre": "Clasificador de heladas del Valle del Mantaro",
+  "version": "0.1.0",
+  "fecha_entrenamiento": "2026-12-14T18:37:04",
+  "tarea": "Clasificación binaria: ¿la temperatura mínima de la próxima noche será <= 0 °C?",
+  "definicion_helada": "temp_min <= 0.0 °C (helada meteorológica, SENAMHI-FAO 2010)",
+  "uso_previsto": "Apoyar la decisión de proteger cultivos en una noche. NO reemplaza los avisos oficiales de SENAMHI.",
+  "arquitectura": {
+    "tipo": "MLP (Keras Sequential)",
+    "capas": [
+      "Dense(16, relu)",
+      "Dense(8, relu)",
+      "Dense(1, sigmoid)"
+    ],
+    "parametros": 289,
+    "perdida": "binary_crossentropy",
+    "optimizador": "Adam(1e-3)",
+    "peso_clase_helada": 3.0,
+    "epocas_entrenadas": 19
+  },
+  "caracteristicas": [
+    "temp_max",
+    "temp_min",
+    "amplitud",
+    "nubosidad",
+    "viento",
+    "altitud_m",
+    "mes_sen",
+    "mes_cos"
+  ],
+  "zonas": {
+    "Huancayo": 3259,
+    "Jauja": 3390,
+    "Concepción": 3283,
+    "Chupaca": 3263
+  },
+  "datos": {
+    "fuente": "sintetico",
+    "declaracion": "DATOS SINTÉTICOS de demostración generados por simulación; no son mediciones reales.",
+    "filas_modelables": 17528,
+    "rango_fechas": [
+      "2014-01-01",
+      "2025-12-30"
+    ],
+    "proporcion_helada": 0.2312
+  },
+  "particion": {
+    "tipo": "temporal (entrenamiento < validación < prueba), con hueco de 1 día",
+    "entrenamiento": 12264,
+    "validacion": 2624,
+    "prueba": 2632,
+    "escalador_ajustado_con": "solo entrenamiento"
+  },
+  "metrica_principal": {
+    "nombre": "recall de la clase helada (y F2)",
+    "justificacion": "El error más costoso es el falso negativo (decir que no habrá helada y que ocurra: se pierde la cosecha). Accuracy engaña: un modelo que nunca avisa acierta ~77 %."
+  },
+  "umbral": {
+    "valor": 0.4,
+    "criterio": "mayor precisión con recall >= 90% en validación",
+    "recall_objetivo_validacion": 0.9
+  },
+  "metricas_prueba": {
+    "trivial": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 630,
+      "tn": 2002,
+      "recall": 0.0,
+      "precision": 0.0,
+      "f2": 0.0,
+      "accuracy": 0.7606
+    },
+    "persistencia": {
+      "tp": 392,
+      "fp": 241,
+      "fn": 238,
+      "tn": 1761,
+      "recall": 0.6222,
+      "precision": 0.6193,
+      "f2": 0.6216,
+      "accuracy": 0.818
+    },
+    "regresion_logistica": {
+      "tp": 561,
+      "fp": 672,
+      "fn": 69,
+      "tn": 1330,
+      "recall": 0.8905,
+      "precision": 0.455,
+      "f2": 0.7474,
+      "accuracy": 0.7185,
+      "pr_auc": 0.7288,
+      "umbral": 0.16
+    },
+    "mlp": {
+      "tp": 553,
+      "fp": 648,
+      "fn": 77,
+      "tn": 1354,
+      "recall": 0.8778,
+      "precision": 0.4604,
+      "f2": 0.7431,
+      "accuracy": 0.7245,
+      "pr_auc": 0.7229,
+      "umbral": 0.4
+    }
+  },
+  "limitaciones": [
+    "Si los datos son sintéticos, las métricas NO describen el mundo real.",
+    "No modela heladas por advección (masas de aire polar) ni microclimas de cada chacra.",
+    "Usa la temperatura mínima de hoy y condiciones simples del cielo y el viento.",
+    "El nivel de riesgo es una estimación; no es una garantía ni un aviso oficial."
+  ],
+  "entorno": {
+    "python": "3.13.14",
+    "tensorflow": "2.22.0",
+    "numpy": "2.5.5"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "_nota": "Catálogo de cultivos y etapas. Los campos 'temp_critica_c' están en null a propósito: NO se inventan cifras. PENDIENTE DEL GRUPO: completarlos con la Tabla 2.2 del Atlas de Heladas del Perú (SENAMHI-FAO, 2010). Mientras sean null, el chatbot lo dice con honestidad y remite al Atlas. La sensibilidad por etapa es referencial: CONDESAN recomienda evitar que las etapas jóvenes o reproductivas coincidan con la época fría.",
+  "cultivos": {
+    "papa": {
+      "alias": [
+        "papa",
+        "papas"
+      ],
+      "tolerancia": "La papa figura entre los cultivos tolerantes o resistentes al frío (CONDESAN), pero igual puede dañarse con heladas fuertes.",
+      "temp_critica_c": {
+        "emergencia": null,
+        "crecimiento": null,
+        "floracion": null,
+        "maduracion": null
+      }
+    },
+    "maiz": {
+      "alias": [
+        "maiz",
+        "choclo"
+      ],
+      "tolerancia": null,
+      "temp_critica_c": {
+        "emergencia": null,
+        "crecimiento": null,
+        "floracion": null,
+        "maduracion": null
+      }
+    },
+    "haba": {
+      "alias": [
+        "haba",
+        "habas"
+      ],
+      "tolerancia": "La haba figura entre los cultivos tolerantes o resistentes al frío (CONDESAN), pero igual puede dañarse con heladas fuertes.",
+      "temp_critica_c": {
+        "emergencia": null,
+        "crecimiento": null,
+        "floracion": null,
+        "maduracion": null
+      }
+    },
+    "cebada": {
+      "alias": [
+        "cebada"
+      ],
+      "tolerancia": null,
+      "temp_critica_c": {
+        "emergencia": null,
+        "crecimiento": null,
+        "floracion": null,
+        "maduracion": null
+      }
+    },
+    "arveja": {
+      "alias": [
+        "arveja",
+        "arvejas",
+        "alverja",
+        "alverjas"
+      ],
+      "tolerancia": null,
+      "temp_critica_c": {
+        "emergencia": null,
+        "crecimiento": null,
+        "floracion": null,
+        "maduracion": null
+      }
+    },
+    "quinua": {
+      "alias": [
+        "quinua",
+        "quinoa"
+      ],
+      "tolerancia": "La quinua figura entre los cultivos tolerantes o resistentes al frío (CONDESAN), pero igual puede dañarse con heladas fuertes.",
+      "temp_critica_c": {
+        "emergencia": null,
+        "crecimiento": null,
+        "floracion": null,
+        "maduracion": null
+      }
+    }
+  },
+  "etapas": {
+    "emergencia": {
+      "alias": [
+        "emergencia",
+        "brotacion",
+        "brotando",
+        "siembra",
+        "recien sembrado",
+        "recien sembre",
+        "germinacion",
+        "plantula"
+      ],
+      "sensibilidad": "alta",
+      "nota": "La emergencia es una etapa joven y sensible: las plantas son más delicadas."
+    },
+    "crecimiento": {
+      "alias": [
+        "crecimiento",
+        "desarrollo",
+        "vegetativo",
+        "creciendo",
+        "aporque",
+        "follaje"
+      ],
+      "sensibilidad": "media",
+      "nota": "El crecimiento es una etapa vegetativa."
+    },
+    "floracion": {
+      "alias": [
+        "floracion",
+        "floreando",
+        "en flor",
+        "con flor",
+        "flores",
+        "florecimiento"
+      ],
+      "sensibilidad": "alta",
+      "nota": "La floración es una etapa reproductiva y sensible: una helada puede afectar mucho el rendimiento."
+    },
+    "maduracion": {
+      "alias": [
+        "maduracion",
+        "madurando",
+        "maduro",
+        "cosecha",
+        "por cosechar"
+      ],
+      "sensibilidad": "media",
+      "nota": "La maduración es la etapa final del cultivo."
+    }
+  }
+}
