@@ -1,6 +1,6 @@
 """Chatbot de alerta de heladas (pregunta-respuesta conversacional).
 
-Principios de diseño (Semana 7):
+Principios de diseño:
     * Reglas para los datos críticos (probabilidad, nivel, umbral: salen de la API, nunca
       del LLM) y LLM para entender frases libres y redactar explicaciones.
     * Respuestas ANCLADAS: el riesgo viene de la API; el conocimiento general, de

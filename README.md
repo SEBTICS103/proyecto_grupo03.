@@ -4,13 +4,12 @@
 
 Integrantes: Huatuco Buendía Sebastián · Barzola Chancasanampa Marlit · Palacios Meza Briyid
 
-Escenario 1 (ruta D, **red neuronal → chatbot**): una red neuronal estima la probabilidad de helada de la próxima
+Escenario 1 (**red neuronal → chatbot**): una red neuronal estima la probabilidad de helada de la próxima
 noche y un chatbot conversacional (modelo de lenguaje local con Ollama) pregunta los datos de a uno, consulta al modelo
 por una API, explica el resultado a un agricultor y deriva a una persona cuando no entiende.
 
 > ⚠️ **Prototipo académico.** El modelo incluido se entrenó con datos **sintéticos declarados** (no son mediciones
-> reales) y no reemplaza los avisos oficiales del SENAMHI. Para datos reales vea el paso 3.
-
+> reales) y no reemplaza los avisos oficiales del SENAMHI. 
 ## 1. Requisitos
 
 - Python **3.10 a 3.12** y Git. (TensorFlow puede no tener versión para Python 3.13.)
@@ -54,14 +53,6 @@ python -m heladas.entrenar
 Imprime la comparación de modelos (trivial, persistencia, regresión logística y red neuronal), guarda
 `modelos/modelo_helada.keras`, `modelos/escalador.joblib`, `modelos/ficha_modelo.json` y las gráficas en `docs/`.
 
-**Para usar datos REALES** (requiere internet; Open-Meteo no pide clave):
-
-```bash
-python -m heladas.descargar_datos --anios 10   # crea datos/heladas_real_openmeteo.csv
-python -m heladas.entrenar                      # usa automáticamente el CSV real si existe
-```
-
-Con datos reales, las métricas cambian: **use esas** en el informe y revise el umbral de la ficha.
 
 ## 4. Modelo de lenguaje (Ollama)
 
@@ -120,12 +111,8 @@ python -m heladas.evaluar_chatbot   # métricas del chatbot: resolución, fallba
 
 Las pruebas entrenan su propio modelo pequeño en una carpeta temporal: no dependen de `modelos/`.
 
-## 7. Pruebas con usuarios (E6)
 
-Siga `evidencias/plantilla_prueba_usuarios.md`, llene `evidencias/pruebas_usuarios.csv` (mínimo 5 personas ajenas al
-grupo) y ejecute `python -m heladas.usabilidad`.
-
-## 8. Ejemplos para probar el chatbot
+## 7. Ejemplos para probar el chatbot
 
 - `empezar` (preguntas guiadas de a una)
 - `¿Va a helar? Estoy en Jauja con papa en floración, mínima 1 y máxima 17, cielo despejado y sin viento`
@@ -162,12 +149,8 @@ proyecto_grupo03/
 
 ## 10. Limitaciones conocidas
 
-- Datos sintéticos por defecto: las métricas no describen el mundo real hasta reentrenar con datos reales.
 - `datos/cultivos.json` tiene los umbrales de daño por cultivo y etapa **vacíos a propósito** (no se inventan):
   complételos con la Tabla 2.2 del Atlas de Heladas del Perú (SENAMHI-FAO, 2010).
 - El modelo no distingue heladas por advección ni conoce el microclima de cada chacra.
-- El chatbot solo habla español; el quechua queda como mejora futura.
+- El chatbot solo habla español.
 
-## 11. Licencia
-
-Uso académico (UNCP). Defina la licencia final del repositorio con su docente (por ejemplo MIT).

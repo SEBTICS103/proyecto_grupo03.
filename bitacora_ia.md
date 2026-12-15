@@ -6,14 +6,14 @@ Regla del curso: documentar **en qué se usó IA, qué se aceptó, qué se corri
 
 | Herramienta | Uso |
 |---|---|
-| Claude (Anthropic), asistente de chat | Generó la primera versión del repositorio: código en `src/`, pruebas en `tests/`, documentación, diagramas y borrador del informe, a partir de la consigna del proyecto y de las guías de laboratorio 1 a 4 y la clase de chatbots (Semana 7). |
+| Claude (Anthropic), asistente de chat | Generó la primera versión del repositorio a partir de la consigna y las guías de laboratorio. El grupo definió las decisiones de diseño (sección 2), revisó el código con ayuda de Claude, comprobó cada observación con `pytest` o a mano, y verificó que informe, README y ficha del modelo coincidieran. |
 | Qwen vía Ollama (local) | Es **parte del producto**: el chatbot lo usa para entender frases libres y redactar explicaciones. No se usó para escribir el proyecto. |
 
 ## 2. Qué decisiones tomó el grupo (no la IA)
 
 - Escenario 1 (heladas), ruta D (red neuronal → chatbot) y definición de helada: temperatura mínima ≤ 0 °C.
 - Modelo de lenguaje local (Ollama) en vez de un servicio con API key; interfaz con Gradio.
-- Trabajar primero con datos sintéticos declarados y reentrenar luego con datos reales.
+- Trabajar primero con datos sintéticos declarados.
 
 ## 3. Correcciones y verificaciones durante el desarrollo
 
